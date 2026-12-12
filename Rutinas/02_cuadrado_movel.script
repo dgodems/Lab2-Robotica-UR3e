@@ -1,0 +1,25 @@
+def cuadrado_movel():
+
+  # Misma posicion inicial de MOVEJ
+  q0 = [-1.577877, -1.507240, -1.638609, -1.596744, 1.831323, -0.115804]
+
+  movej(q0, t=5.0)
+
+  p0 = get_forward_kin(q0)
+  lado = 0.08
+
+  # Mismos puntos cartesianos
+  p1 = pose_add(p0, p[0, 0, 0.03, 0, 0, 0])
+  p2 = pose_add(p1, p[-lado, 0, 0, 0, 0, 0])
+  p3 = pose_add(p1, p[-lado, 0, lado, 0, 0, 0])
+  p4 = pose_add(p1, p[0, 0, lado, 0, 0, 0])
+
+  movel(p1, t=4.0)
+  movel(p2, t=4.0)
+  movel(p3, t=4.0)
+  movel(p4, t=4.0)
+  movel(p1, t=4.0)
+  movel(p0, t=4.0)
+
+  textmsg("LAB2: MOVEL terminado")
+end

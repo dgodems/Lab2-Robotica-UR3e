@@ -1,0 +1,37 @@
+Laboratorio N.º 2 — UR3e desde ROS 2 Jazzy (control articulado, prueba MOCK)
+
+1. Abre Ubuntu WSL, terminal 1:
+   source /opt/ros/jazzy/setup.bash
+   unset CYCLONEDDS_URI
+   unset RMW_IMPLEMENTATION
+   export ROS_DOMAIN_ID=77
+   ros2 launch ur_robot_driver ur_control.launch.py \
+     ur_type:=ur3e robot_ip:=127.0.0.1 \
+     use_mock_hardware:=true \
+     initial_joint_controller:=joint_trajectory_controller \
+     launch_rviz:=false
+
+2. En otra terminal Ubuntu, configura las mismas variables:
+   source /opt/ros/jazzy/setup.bash
+   unset CYCLONEDDS_URI
+   unset RMW_IMPLEMENTATION
+   export ROS_DOMAIN_ID=77
+   ros2 control list_controllers
+   ros2 action list -t
+   ros2 topic echo /joint_states --once
+
+3. Copia ur3e_movimientos_ros2.py a Ubuntu. Ejemplo si descargado en Windows:
+   cp /mnt/c/Users/diego/Downloads/ur3e_movimientos_ros2.py ~/
+
+4. Ejecuta la MISMA secuencia P1..P4 y retorno P0 a dos ritmos:
+   python3 ~/ur3e_movimientos_ros2.py --confirmo-mock --velocidad rapida
+   python3 ~/ur3e_movimientos_ros2.py --confirmo-mock --velocidad lenta
+
+IMPORTANTE:
+- Mock hardware NO controla el URSim Desktop que corre en macOS.
+- No es MoveL; son objetivos articulares (equivalente conceptual a MoveJ).
+- No uses este script contra un robot fisico.
+- Para controlar URSim Desktop desde ROS2 en WSL1 habra que habilitar
+  conectividad de red bidireccional entre Mac, Parallels/WSL1 y la
+  interfaz del simulador y configurar External Control URCap.
+- RViz permanece desactivado debido al error OpenGL del entorno WSL1.

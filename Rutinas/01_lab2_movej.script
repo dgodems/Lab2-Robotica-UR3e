@@ -1,0 +1,31 @@
+def lab2_movej():
+
+  # Posicion inicial fija
+  q0 = [-1.577877, -1.507240, -1.638609, -1.596744, 1.831323, -0.115804]
+
+  movej(q0, t=5.0)
+
+  p0 = get_forward_kin(q0)
+  lado = 0.08
+
+  # Cuadrado en el plano XZ
+  p1 = pose_add(p0, p[0, 0, 0.03, 0, 0, 0])
+  p2 = pose_add(p1, p[-lado, 0, 0, 0, 0, 0])
+  p3 = pose_add(p1, p[-lado, 0, lado, 0, 0, 0])
+  p4 = pose_add(p1, p[0, 0, lado, 0, 0, 0])
+
+  # Cinematica inversa
+  q1 = get_inverse_kin(p1, q0)
+  q2 = get_inverse_kin(p2, q1)
+  q3 = get_inverse_kin(p3, q2)
+  q4 = get_inverse_kin(p4, q3)
+
+  movej(q1, t=4.0)
+  movej(q2, t=4.0)
+  movej(q3, t=4.0)
+  movej(q4, t=4.0)
+  movej(q1, t=4.0)
+  movej(q0, t=4.0)
+
+  textmsg("LAB2: MOVEJ terminado")
+end

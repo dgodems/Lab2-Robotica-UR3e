@@ -1,0 +1,33 @@
+def lab2_pick_place():
+  # Rutina 3: aproximacion, operacion simulada, traslado y retirada.
+  # MOVEJ en traslados; MOVEL en aproximaciones y retiradas.
+  q0 = get_actual_joint_positions()
+  p0 = get_actual_tcp_pose()
+
+  # Nueva geometria:
+  # horizontal = 0.40 m
+  # vertical   = 0.10 m
+  p_aprox_a = pose_add(p0, p[0, 0, 0.10, 0, 0, 0])
+  p_oper_a  = p0
+  p_aprox_b = pose_add(p0, p[0.40, 0, 0.10, 0, 0, 0])
+  p_oper_b  = pose_add(p0, p[0.40, 0, 0, 0, 0, 0])
+
+  if (get_inverse_kin_has_solution(p_aprox_a) and get_inverse_kin_has_solution(p_aprox_b)):
+    movej(get_inverse_kin(p_aprox_a), t=4.0)
+    movel(p_oper_a, t=3.0)
+    textmsg("LAB2: operacion simulada en A")
+    sleep(1.0)
+    movel(p_aprox_a, t=3.0)
+
+    movej(get_inverse_kin(p_aprox_b), t=4.0)
+    movel(p_oper_b, t=3.0)
+    textmsg("LAB2: operacion simulada en B")
+    sleep(1.0)
+    movel(p_aprox_b, t=3.0)
+
+    movej(q0, t=4.0)
+    textmsg("LAB2: rutina combinada terminada")
+  else:
+    textmsg("LAB2: pose no alcanzable; revise posicion inicial")
+  end
+end
